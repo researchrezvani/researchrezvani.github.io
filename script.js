@@ -1,13 +1,11 @@
-const landscape = document.querySelector(".landscape");
-const controls = document.querySelector("fieldset");
-const choices = controls.querySelectorAll("button");
-
-for (const choice of choices) {
-  choice.addEventListener("click", () => {
-    landscape.dataset.light = choice.value;
-    for (const button of choices) {
-      button.setAttribute("aria-pressed", String(button === choice));
+// Keep each project's notes independently accessible through its native disclosure.
+const projects = document.querySelectorAll(".project");
+for (const project of projects) {
+  project.addEventListener("toggle", () => {
+    if (project.open) {
+      for (const other of projects) {
+        if (other !== project) other.open = false;
+      }
     }
   });
 }
-controls.hidden = false;
